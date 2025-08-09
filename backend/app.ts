@@ -1,13 +1,26 @@
 import express from 'express';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { extractAll, sortItems } from './models/data-manager.js';
+import { addNewItem, deleteItem, extractAll, searchItems, sortItems } from './models/data-manager.js';
+import type RetailOutlet from "../shared/interfaces/RetailOutlet";
+import cors from "cors";
+
+const API_ROUTES = {
+  DATA: "/api/data",
+  QUERY: {
+    ADD: "/api/query/add",
+    DELETE: "/api/query/delete",
+    SEARCH: "/api/query/search"
+  }
+}
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+
+app.use(cors());
 
 /*
 app.get('/', async (req, res) => {
@@ -21,23 +34,61 @@ app.get('/about', (req, res) => {
 
 app.use(express.static(path.join(__dirname, '../frontend/build')));
 
-app.get('/api/data', async (req, res) => {
+app.get(API_ROUTES.DATA, async (req, res) => {
   try {
     const data = await extractAll();
     res.json(data);
   } catch (err) {
-    console.error('Error in /api/data:', err);
-    res.status(500).json({ error: "Failed to fetch data..." });
+    console.error(`Error at ${API_ROUTES.DATA}: `, err);
+    res.status(500).json({ error: `Failed at ${API_ROUTES.DATA}...` });
   }
 });
 
 app.use(express.json());
 
-app.post('/api/query', async (req, res) => {
-  if (req.body) {
-    const { propName, order } = req.body;
-    const result = await sortItems(propName, order);
-    res.json(result);
+app.post(API_ROUTES.QUERY.ADD, async (req, res) => {
+  try {
+    if (req.body) {
+      const { newItemToAdd } = req.body;
+      const result = await addNewItem(newItemToAdd);
+      res.status(200).json(result);
+    }
+  } catch (err) {
+    console.error(`Error at ${API_ROUTES.QUERY.ADD}: `, err);
+    res.status(500).json({ error: `Failed at ${API_ROUTES.QUERY.ADD}...` });
+  }
+});
+
+app.post(API_ROUTES.QUERY.DELETE, async (req, res) => {
+  try {
+    if (req.body) {
+      const { id } = req.body;
+      await deleteItem(id);
+      res.status(200).json("Item successfully deleted");
+    }
+  } catch (err) {
+    console.error(`Error at ${API_ROUTES.QUERY.DELETE}: `, err);
+    res.status(500).json({ error: `Failed at ${API_ROUTES.QUERY.DELETE}...` });
+  }
+});
+
+app.get(API_ROUTES.QUERY.SEARCH, async (req, res) => {
+  try {
+    const { name = "", address = "", telephone = "" } = req.query as {
+      name?: string;
+      address?: string;
+      telephone?: string;
+    };
+
+    const itemToSearch: RetailOutlet = { _id: "", name, address, telephone, specialization: "", ownership: "", workingHours: "" };
+
+    console.log("api itemToSearch " + itemToSearch)
+
+    const data = await searchItems(itemToSearch);
+    res.json(data);
+  } catch (err) {
+    console.error(`Error at ${API_ROUTES.DATA}: `, err);
+    res.status(500).json({ error: `Failed at ${API_ROUTES.DATA}...` });
   }
 });
 

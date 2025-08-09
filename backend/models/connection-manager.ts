@@ -11,7 +11,6 @@ export async function getDataSource(): Promise<Db | undefined> {
         if (!cachedDb) {
             await client.connect();
             cachedDb = client.db("general");
-            console.log("CONNECTED\n")
         }
         return cachedDb;
     } catch (error) {
