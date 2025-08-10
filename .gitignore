@@ -12,6 +12,8 @@ node_modules/
 /frontend/.env
 /frontend/build/
 /frontend/dist/
+# temporarily ----
+/frontend/src/components/DropDownList/
 
 # Logs
 *.log

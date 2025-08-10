@@ -10,7 +10,8 @@ const API_ROUTES = {
   QUERY: {
     ADD: "/api/query/add",
     DELETE: "/api/query/delete",
-    SEARCH: "/api/query/search"
+    SEARCH: "/api/query/search",
+    SORT: "/api/query/sort"
   }
 }
 
@@ -72,23 +73,45 @@ app.post(API_ROUTES.QUERY.DELETE, async (req, res) => {
   }
 });
 
-app.get(API_ROUTES.QUERY.SEARCH, async (req, res) => {
+app.post(API_ROUTES.QUERY.DELETE, async (req, res) => {
   try {
-    const { name = "", address = "", telephone = "" } = req.query as {
-      name?: string;
-      address?: string;
-      telephone?: string;
-    };
-
-    const itemToSearch: RetailOutlet = { _id: "", name, address, telephone, specialization: "", ownership: "", workingHours: "" };
-
-    console.log("api itemToSearch " + itemToSearch)
-
-    const data = await searchItems(itemToSearch);
-    res.json(data);
+    if (req.body) {
+      const { id } = req.body;
+      await deleteItem(id);
+      res.status(200).json("Item successfully deleted");
+    }
   } catch (err) {
-    console.error(`Error at ${API_ROUTES.DATA}: `, err);
-    res.status(500).json({ error: `Failed at ${API_ROUTES.DATA}...` });
+    console.error(`Error at ${API_ROUTES.QUERY.DELETE}: `, err);
+    res.status(500).json({ error: `Failed at ${API_ROUTES.QUERY.DELETE}...` });
+  }
+});
+
+app.post(API_ROUTES.QUERY.SEARCH, async (req, res) => {
+  try {
+    if (req.body) {
+      const { searchSrc } = req.body;
+      const itemToSearch: RetailOutlet = searchSrc;
+      const data = await searchItems(itemToSearch);
+      res.json(data); ////
+    }
+  } catch (err) {
+    console.error(`Error at ${API_ROUTES.QUERY.SEARCH}: `, err);
+    res.status(500).json({ error: `Failed at ${API_ROUTES.QUERY.SEARCH}...` });
+  }
+});
+
+app.get(API_ROUTES.QUERY.SORT, async (req, res) => {
+  try {
+    const { propName, order } = req.query;
+    if (typeof propName === "string" && (order === "1" || order === "-1")) {
+      const data = await sortItems(propName, Number.parseInt(order) as 1 | -1)
+      console.log(res.json(data))
+
+      //return res.json(data); //////
+    }
+  } catch (err) {
+    console.error(`Error at ${API_ROUTES.QUERY.SORT}: `, err);
+    res.status(500).json({ error: `Failed at ${API_ROUTES.QUERY.SORT}...` });
   }
 });
 

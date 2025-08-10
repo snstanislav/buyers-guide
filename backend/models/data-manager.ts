@@ -31,51 +31,39 @@ export async function deleteItem(itemId: string): Promise<void> {
     }
 }
 
-// For search (name, address, telephone) and simple filters (specialization,  ownership) requested from UI
+// For search (name, address, phone) and simple filters (specialization,  ownership) requested from UI
 export async function searchItems(item: RetailOutlet)/*: Promise<RetailOutlet[]>*/ {
     const collection = await getCollection();
     if (collection) {
         let request: Record<string, unknown> = {};
         Object.entries(item).forEach(element => {
             if (element[1] != "") {
-                request[element[0]] = { $regex: element[1], $options: "i" }
+                const safeTerm = element[1].replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                request[element[0]] = { $regex: safeTerm, $options: "i" }
             }
         });
         const result = await collection.find(request).toArray();
         return result;
-        /*const retailArr: RetailOutlet[] = []
-        result.forEach(item => retailArr.push(
-            {
-                _id: item._id,
-                name: item.name,
-                address: item.address,
-                telephone: item.telephone,
-                specialization: item.specialization,
-                ownership: item.ownership,
-                workingHours: item.workingHours
-            }
-        ))
-        //console.log(result);
-        return retailArr;*/
     }
     return [];
 }
 
 export async function sortItems(propName: string, order: 1 | -1) {
+    console.log("SORT DB")
     const collection = await getCollection();
     if (collection) {
         const result = await collection.find({}).sort({ [propName]: order } as Sort).toArray();
-        //for (let elem of result) console.log(elem.telephone);
+        //for (let elem of result) console.log(elem.phone);
         return result;
     }
 }
 
 
-//sortItems("telephone", -1)
+//sortItems("phone", -1)
 /*searchItems({
     name: 'AAA',
     address: '',
-    telephone: '',
+    phone: '',
     specialization: '',
     ownership: '',
     workingHours: ''
@@ -83,7 +71,7 @@ export async function sortItems(propName: string, order: 1 | -1) {
 /*addNewItem({
     name: 'OIOjhdlnk',
     address: 'Einestr. 1, 010101 Berlin',
-    telephone: '03333388881',
+    phone: '03333388881',
     specialization: 'Food',
     ownership: 'GmbH',
     workingHours: '04:00-18:00'
@@ -91,7 +79,7 @@ export async function sortItems(propName: string, order: 1 | -1) {
 addNewItem({
     name: 'AAAAAsfsdfsd',
     address: 'Bestestr. 1, 010101 Berlin',
-    telephone: '044444441',
+    phone: '044444441',
     specialization: 'Food',
     ownership: 'GmbH',
     workingHours: '03:00-18:00'
