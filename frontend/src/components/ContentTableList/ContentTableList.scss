@@ -1,0 +1,41 @@
+th,
+td {
+    vertical-align: middle;
+}
+
+.table-col-id {
+    width: 5%;
+    text-align: center;
+}
+
+.table-col-name {
+    width: 18%;
+    color: purple;
+}
+
+.table-col-addr {
+    width: 23%;
+    min-width: 100pt;
+}
+
+.table-col-phone {
+    width: 15%;
+}
+
+.table-col-spec {
+    width: 12%;
+}
+
+.table-col-own {
+    width: 12%;
+}
+
+.table-col-hours {
+    width: 10%;
+    text-align: center;
+}
+
+.table-col-delete {
+    width: 5%;
+    text-align: end;
+}
