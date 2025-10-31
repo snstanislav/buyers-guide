@@ -1,3 +1,21 @@
+/**
+ * @fileoverview High-level data access and manipulation utilities for retail outlets
+ * @author Stanislav Snisar
+ * @version 1.0.0
+ * @created 08.2024
+ * @module models/data-manager
+ * 
+ * @description Encapsulates business-level operations that interact with the database connection. 
+ * Exposes functions used by API routes to perform CRUD, search and sort operations on the "retail outlets" collection.
+ *
+ * @typedef {import('../../shared/interfaces/RetailOutlet').default} RetailOutlet
+ *
+ * @exports {Function} extractAll - Returns all retail outlet documents
+ * @exports {Function} addNewItem - Inserts a new retail outlet document
+ * @exports {Function} deleteItem - Deletes an outlet by its id
+ * @exports {Function} searchItems - Performs filtered search based on provided criteria
+ * @exports {Function} sortItems - Returns sorted list by given property and order
+ */
 
 import { Collection } from "mongodb";
 import { type Sort, ObjectId } from "mongodb"

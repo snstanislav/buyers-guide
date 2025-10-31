@@ -1,8 +1,37 @@
+/**
+ * @fileoverview Main application component that manages retail outlet data and operations
+ * @author Stanislav Snisar
+ * @version 1.0.0
+ * @created 08.2024
+ * @module App
+ * 
+ * @typedef {import('../../shared/interfaces/RetailOutlet').default} RetailOutlet
+ * 
+ * @component App
+ * @description Root component that handles retail outlet data management including
+ * fetching, adding, deleting, searching, and sorting operations.
+ * 
+ * @state {RetailOutlet[]} data - Stores the list of retail outlets
+ * @state {number} refreshVersion - Counter to trigger data refresh
+ * 
+ * @function addNewItem - Adds a new retail outlet to the database
+ * @function deleteItem - Removes a retail outlet from the database
+ * @function searchItem - Searches retail outlets based on given criteria
+ * @function sortItems - Sorts the retail outlets based on property name and order
+ * 
+ * @example
+ * // Usage
+ * <App />
+ * 
+ * @remarks
+ * The component uses Bootstrap for styling and implements RESTful API calls
+ * to manage retail outlet data. All API endpoints are defined in API_ROUTES constant.
+ */
+
 import React, { useState, useEffect } from 'react';
 import type RetailOutlet from '../../shared/interfaces/RetailOutlet';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import 'bootstrap/dist/js/bootstrap.bundle.min.js';
-import Menu from './components/Menu/Menu';
 import AddItemControl from "./components/AddItemControl/AddItemControl";
 import ContentTableList from "./components/ContentTableList/ContentTableList";
 
@@ -119,7 +148,6 @@ function App() {
     <div id="main-wrapper">
       <header id="page-header" className="d-flex flex-row">
         <img className="d-block m-0" src="header-logo.png" alt="Website logo" />
-        {/* <Menu />*/}
       </header>
 
       <section id="data-manager-wrapper" className="d-flex flex-column p-4">

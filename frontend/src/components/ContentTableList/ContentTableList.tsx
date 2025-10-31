@@ -1,3 +1,31 @@
+/**
+ * @fileoverview Table component displaying retail outlet data
+ * @author Stanislav Snisar
+ * @version 1.0.0
+ * @created 08.2024
+ * @module components/ContentTableList
+ * 
+ * @component ContentTableList
+ * @description Displays retail outlet data in a sortable and searchable table
+ * 
+ * @param {Object} props - Component props
+ * @param {RetailOutlet[]} props.contentList - List of retail outlets to display
+ * @param {Function} props.deleteItemFunc - Function to delete an item
+ * @param {Function} props.searchItemFunc - Function to search items
+ * @param {Function} props.sortItemsFunc - Function to sort items
+ * 
+ * @example
+ * // Usage
+ * <ContentTableList 
+ *   contentList={data}
+ *   deleteItemFunc={handleDelete}
+ *   searchItemFunc={handleSearch}
+ *   sortItemsFunc={handleSort}
+ * />
+ * 
+ * @returns {JSX.Element} A table displaying retail outlet data
+ */
+
 import React, { useState, useEffect, ReactElement } from "react";
 import type RetailOutlet from "../../../../shared/interfaces/RetailOutlet";
 import SearchField from "../../components/SearchField/SearchField";

@@ -1,3 +1,25 @@
+/**
+ * @fileoverview Express server entry point for the Buyers Guide backend.
+ * @author Stanislav Snisar
+ * @version 1.0.0
+ * @created 08.2024
+ * @module app
+ *
+ * @description Configures and starts an Express HTTP server.
+ *
+ * @requires ./models/data-manager
+ * @requires ../shared/interfaces/RetailOutlet
+ *
+ * @constant {Object} API_ROUTES - Application route constants:
+ *  - GET  /api/data            -> returns all items
+ *  - POST /api/query/add       -> adds a new item (expects { newItemToAdd })
+ *  - POST /api/query/delete    -> deletes an item by id (expects { id })
+ *  - POST /api/query/search    -> searches items (expects { searchSrc })
+ *  - GET  /api/query/sort      -> sorts items (query params: propName, order)
+ *
+ * @returns {import('express').Application} configured Express application
+ */
+
 import express from 'express';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -22,17 +44,6 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 app.use(cors());
-
-/*
-app.get('/', async (req, res) => {
-  res.send(await extractAll());
-});
-
-app.get('/about', (req, res) => {
-  res.send('About page');
-});
-*/
-
 app.use(express.static(path.join(__dirname, '../frontend/build')));
 
 app.get(API_ROUTES.DATA, async (req, res) => {

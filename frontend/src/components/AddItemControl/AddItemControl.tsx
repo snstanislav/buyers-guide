@@ -1,3 +1,27 @@
+/**
+ * @fileoverview Form component for adding new retail outlets
+ * @author Stanislav Snisar
+ * @version 1.0.0
+ * @created 08.2024
+ * @module components/AddItemControl
+ * 
+ * @component AddItemControl
+ * @description Form component that handles creation of new retail outlet entries
+ * 
+ * @param {Object} props - Component props
+ * @param {RetailOutlet[]} props.contentList - Current list of retail outlets
+ * @param {Function} props.addItemFunc - Function to add new item to the database
+ * 
+ * @example
+ * // Usage
+ * <AddItemControl 
+ *   contentList={data}
+ *   addItemFunc={handleAdd}
+ * />
+ * 
+ * @returns {JSX.Element} A form for adding new retail outlets
+ */
+
 import React, { useState, useRef, useEffect, ReactElement, ReactEventHandler } from "react";
 import type RetailOutlet from "../../../../shared/interfaces/RetailOutlet";
 import { Modal } from "bootstrap"
